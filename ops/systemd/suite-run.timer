@@ -1,0 +1,10 @@
+[Unit]
+Description=Nightly test-suite run at 03:40 UTC, finished well before the 04:00 audit reads its result
+
+[Timer]
+OnCalendar=*-*-* 03:40:00 UTC
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

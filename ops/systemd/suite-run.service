@@ -1,0 +1,23 @@
+[Unit]
+Description=Nightly full test-suite run on a scratch copy (counts and test names only)
+
+[Service]
+Type=oneshot
+User=svc
+Group=svc
+WorkingDirectory=/srv/app/app
+# the state folder must exist before the sandbox is set up ("+" = runs before and outside the sandbox, as root)
+ExecStartPre=+/usr/bin/install -d -o svc -g svc -m 0750 /srv/app/data/audit_suite
+ExecStart=/srv/app/app/.venv/bin/python -m ops.suite_run
+# the run itself gives the tests a clean environment (no keys); these limits are a second wall
+TimeoutStartSec=30min
+Nice=10
+IOSchedulingClass=idle
+CPUQuota=50%
+MemoryMax=3G
+NoNewPrivileges=true
+ProtectSystem=strict
+InaccessiblePaths=-/srv/app/secrets
+ReadOnlyPaths=/srv/app
+ReadWritePaths=/srv/app/data/audit_suite
+PrivateTmp=true
